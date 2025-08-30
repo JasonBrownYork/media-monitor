@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Media Monitor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/main.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <h1>Media Monitor</h1>
+      <p class="sub">Search mainstream news and produce date-grouped, neutral summaries with quotes mentioning your subject.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <form id="searchForm">
+        <div class="grid">
+          <div class="field">
+            <label for="subject">Subject (person's name)</label>
+            <input type="text" id="subject" name="subject" placeholder="e.g. Keir Starmer" required>
+          </div>
+          <div class="field">
+            <label for="start">Start date</label>
+            <input type="date" id="start" name="start">
+          </div>
+          <div class="field">
+            <label for="end">End date</label>
+            <input type="date" id="end" name="end">
+          </div>
+          <div class="field btn-field">
+            <button type="submit" id="go">Generate report</button>
+          </div>
+        </div>
+      </form>
+      <p class="hint">Tip: date range is optional. Defaults to the past 7 days.</p>
+    </section>
+
+    <section id="results"></section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <small>Built with Google News RSS + article text extraction. Headlines, outlets, and bylines belong to their respective publishers.</small>
+    </div>
+  </footer>
+
+  <script src="/static/main.js"></script>
+</body>
+</html>
